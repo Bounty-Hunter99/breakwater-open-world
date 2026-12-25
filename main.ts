@@ -22,6 +22,11 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// BREAKWATER entrypoint: flood the gate, ship rises 0 to 4.2 m.
+// 18 piers x 24 tides x 4 gates = 1,728 launches across the harbour vale.
+const breakwaterTitle = 'BREAKWATER — flood the gate, ship rises 0 to 4.2 m';
+console.log(`${breakwaterTitle} · handing game/ and screenshots/ to ${out}`);
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
